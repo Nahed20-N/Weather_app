@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:weather_app/model/weather.dart';
 
 class WeatherScreen extends StatefulWidget {
@@ -19,7 +20,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
   String? errorMessage;
   bool isLoading = false;
 
-  final String apiKey = '05f81bc048c4f0fc4ffefafd9f644eac';
+  final String apiKey = dotenv.env['OPENWEATHER_API_KEY']!;
 
   Future<void> getWeather(String city) async {
     if (city.trim().isEmpty) {
